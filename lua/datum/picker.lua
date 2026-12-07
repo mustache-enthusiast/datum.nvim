@@ -13,7 +13,7 @@ end
 
 M.embed = function()
     local items = M.card_items()
-    if not items then
+    if #items == 0 then
         vim.notify("Datum: no card entries in list.", vim.log.levels.ERROR)
         return
     end
