@@ -14,8 +14,10 @@ M.run = function()
             return
         end
         vim.fn.mkdir(paths.notes_dir(), "p")
+        local class = require("datum.config").options.class
         local lines = {
-            "\\documentclass{homeworkbase}",
+            "%! TeX program = lualatex",
+            "\\documentclass{" .. class .. "}",
             "\\usepackage{datum}",
             "\\datum{" .. input .. "}",
             "\\title{}",
