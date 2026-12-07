@@ -1,12 +1,14 @@
 local M = {}
 local issued = {}
 
+-- Seed once, when the module first loads. Reseeding on every call with
+-- os.time() would repeat the same id for every call in the same second.
+math.randomseed(os.time() + vim.fn.getpid())
+
 local function raw_id()
     local id = "d:"
-    --local alphabet = "0123456789abcdefghijklmnopqrstuvwxyz"
-    local alphabet = "a"
-    math.randomseed(os.time() + vim.fn.getpid())
-    for i = 1, 4 do
+    local alphabet = "0123456789abcdefghijklmnopqrstuvwxyz"
+    for _ = 1, 4 do
         local n = math.random(#alphabet)
         local char = alphabet:sub(n, n)
         id = id .. char
