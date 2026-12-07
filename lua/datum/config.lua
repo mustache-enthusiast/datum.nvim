@@ -1,7 +1,7 @@
 local M = {}
 
 M.defaults = {
-    dir = "~/code/sandbox/datum",
+    dir = "~/datum",
 }
 
 M.options = {}
