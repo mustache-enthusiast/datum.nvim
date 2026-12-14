@@ -4,10 +4,13 @@ M.card_items = function()
     local index = require("datum.index")
     local items = {}
     for id, card in pairs(index.cards) do
-        local title = index.files[card.slug].title
-        local card_content = table.concat(card.lines or {}, " ")
+        local title = index.notes[card.note].title
+        local card_content = card.text:gsub("%s+", " ")
         table.insert(items, { id = id, title = title, card_content = card_content})
     end
+    table.sort(items, function(a, b)
+        return a.title .. a.id < b.title .. b.id
+    end)
     return items
 end
 

@@ -2,7 +2,7 @@ local M = {}
 
 M.notes_dir = function()
     local config = require("datum.config")
-    local dir = vim.fn.expand(config.options.dir)
+    local dir = vim.fs.normalize(vim.fn.expand(config.options.dir))
     return dir
 end
 
