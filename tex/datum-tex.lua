@@ -1,79 +1,116 @@
+-- TeX side of datum: resolves \dref and \dembed through the core library.
+
+-- LuaTeX ignores package.path, so add a module searcher for the core, which
+-- sits in ../lua next to this tex/ folder. TEXMFHOME/tex/latex/datum is a
+-- symlink to tex/, so resolve symlinks first to find the real folder.
+local function realpath(p)
+    local out = ""
+    for part in p:gmatch("[^/]+") do
+        if part == ".." then
+            out = out:match("^(.*)/[^/]*$") or ""
+        elseif part ~= "." then
+            out = out .. "/" .. part
+            local target = lfs.symlinkattributes(out, "target")
+            if target then
+                if target:sub(1, 1) ~= "/" then
+                    target = (out:match("^(.*)/[^/]*$") or "") .. "/" .. target
+                end
+                out = realpath(target)
+            end
+        end
+    end
+    return out
+end
+
+-- Found the same way datum.sty loads it (LuaTeX has no debug.getinfo).
+local self = kpse.find_file("datum-tex.lua")
+if self:sub(1, 1) ~= "/" then
+    self = lfs.currentdir() .. "/" .. self
+end
+local core_path = realpath(self):match("^(.*)/[^/]*$") .. "/../lua/?.lua"
+local searchers = package.searchers or package.loaders
+table.insert(searchers, 2, function(name)
+    if name:sub(1, 11) ~= "datum.core." then
+        return nil
+    end
+    local file, err = package.searchpath(name, core_path)
+    if not file then
+        return "\n\t[datum searcher] " .. err
+    end
+    return assert(loadfile(file)), file
+end)
+
+local fs = require("datum.core.fs_lfs")
+local core_index = require("datum.core.index")
+local core_root = require("datum.core.root")
+local parse = require("datum.core.parse")
+
 local M = {}
 M.depth = 0
 M.max_depth = 1
 
-M.build_cards = function()
-    M.cards = {}
-    local dir = lfs.currentdir()
-    for name in lfs.dir(dir) do
-        local slug = name:match("^(.*)%.tex$")
-        if slug then
-            local path = dir .. "/" .. slug .. ".tex"
-            local file = io.open(path, "r")
-            if file then
-                for line in file:lines() do
-                    local id = line:match("\\begin{card}.-{(d:%w+)}")
-                    if id then
-                        M.cards[id] = slug
-                    end
-                end
-            file:close()
-            end
+-- Build the index once per compile. The notes folder is the nearest folder
+-- holding .datum/; without one, only the compile folder is scanned.
+local function index()
+    if not M.index then
+        local cwd = lfs.currentdir()
+        local root = core_root.find_root(cwd, fs)
+        M.index = core_index.build(root or cwd, fs, { recursive = root ~= nil })
+        if not root then
+            texio.write_nl("log", "datum: no .datum/ folder found above " .. cwd .. "; scanning only that folder")
         end
     end
-    for id, slug in pairs(M.cards) do
-        texio.write_nl("datum cards: " .. id .. " -> " .. slug)
-    end
+    return M.index
 end
 
-M.find_card = function(id)
-    if not M.cards then
-        M.build_cards()
-    end
-    return M.cards[id]
+local function pdf_path(path)
+    return index().root .. "/" .. (path:gsub("%.tex$", ".pdf"))
 end
 
-M.embed = function(target)
-    local slug = M.find_card(target)
-    if not slug then
-        tex.error("datum: card '" .. target .. "' not found")
+local function warn(msg)
+    texio.write_nl("term and log", "Package datum Warning: " .. msg .. " on input line " .. tex.inputlineno .. ".")
+    texio.write_nl("term and log", "")
+end
+
+--- \dref[type]{slug}: a link to the note's PDF, wherever it sits.
+function M.ref(slug)
+    local note = index().notes[slug]
+    if not note then
+        warn("unknown note '" .. slug .. "'")
+        tex.sprint("\\DatumUnknownRef{")
+        tex.sprint(-2, slug)
+        tex.sprint("}")
+        return
+    end
+    tex.sprint("\\href{")
+    tex.sprint(-2, pdf_path(note.path))
+    tex.sprint("}{")
+    tex.sprint(-2, slug)
+    tex.sprint("}")
+end
+
+--- \dembed[type]{id}: the card itself, or a link to its note past the depth limit.
+function M.embed(id)
+    local card = index().cards[id]
+    if not card then
+        tex.error("datum: card '" .. id .. "' not found")
         return
     end
     if M.depth >= M.max_depth then
-        tex.sprint("\\dref{" .. slug .. "}")
+        M.ref(card.note)
         return
     end
-    local path = lfs.currentdir() .. "/" .. slug .. ".tex"
-    local file = io.open(path, "r")
-    if not file then
-        tex.error("datum: unable to open slug '" .. path .. "'")
-        return
+    local title = index().notes[card.note].title
+    tex.sprint("\\DatumEmbedBegin{")
+    tex.sprint(-2, pdf_path(card.path))
+    tex.sprint("}{" .. title .. "}")
+    local lines = { "\\begin{card}[" .. card.type .. "]{" .. id .. "}" }
+    for _, line in ipairs(parse.split_lines(card.text)) do
+        lines[#lines + 1] = line
     end
-    local lines = {}
-    local inside = false
-    local title = nil
-    for line in file:lines() do
-        if not title then
-            title = line:match("\\title{(.*)}")
-        end
-        if not inside and line:find("\\begin{card}", 1, true) and line:find("{" .. target .. "}", 1, true) then
-            inside = true
-        end
-        if inside then
-            table.insert(lines, line)
-        end
-        if inside and line:find("\\end{card}", 1, true) then
-            break
-        end
-    end
-    file:close()
-    if #lines == 0 then
-        tex.error("datum: card '" .. target .. "' in '" .. path .."' is not found")
-        return
-    end
-    tex.print("\\DatumEmbedBegin{" .. slug .. "}{" .. title .. "}")
+    lines[#lines + 1] = "\\end{card}"
+    lines[#lines + 1] = "\\DatumEmbedEnd"
     tex.print(lines)
-    tex.print("\\DatumEmbedEnd")
 end
 
 return M
