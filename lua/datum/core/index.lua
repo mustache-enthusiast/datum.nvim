@@ -171,6 +171,7 @@ function M.build(root, fs, opts)
                 severity = "error",
                 line = link.line,
                 col = link.col,
+                end_col = link.end_col,
                 message = "no note with slug '" .. link.to .. "'",
             })
         elseif link.kind == "embed" and not index.cards[link.to] then
@@ -179,6 +180,7 @@ function M.build(root, fs, opts)
                 severity = "error",
                 line = link.line,
                 col = link.col,
+                end_col = link.end_col,
                 message = "no card with id '" .. link.to .. "'",
             })
         end

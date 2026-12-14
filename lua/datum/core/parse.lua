@@ -14,7 +14,8 @@ M.link_types = { requires = true }
 ---@field code string
 ---@field severity "error"|"warning"|"hint"
 ---@field line integer
----@field col? integer
+---@field col? integer byte column where the problem starts; nil = the whole line
+---@field end_col? integer byte column where it ends (inclusive)
 ---@field message string
 ---@field path? string set by the index
 
@@ -123,7 +124,8 @@ local function is_end(code)
     return code:match("^%s*\\end{card}%s*$") ~= nil
 end
 
--- Find every `\dref[type]{arg}` and `\dembed[type]{arg}` in a line.
+-- Find every `\dref[type]{arg}` and `\dembed[type]{arg}` in a line (with
+-- comments already stripped). Appends to `links` and `diags`.
 local function scan_links(code, lnum, from_card, links, diags)
     local pos = 1
     while true do
@@ -150,6 +152,7 @@ local function scan_links(code, lnum, from_card, links, diags)
                         severity = "warning",
                         line = lnum,
                         col = s,
+                        end_col = arg_e,
                         message = "unknown link type '" .. ltype .. "'; indexed as untyped",
                     }
                     ltype = nil
@@ -168,6 +171,8 @@ local function scan_links(code, lnum, from_card, links, diags)
         end
     end
 end
+
+M.scan_links = scan_links
 
 --- Parse one file. Returns nil if it is not a note (no `\datum{...}` line).
 ---@param lines string[]

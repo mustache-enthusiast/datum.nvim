@@ -107,6 +107,7 @@ return {
         {
             code = "unknown-target",
             col = 1,
+            end_col = 19,
             line = 5,
             message = "no note with slug 'no-such-note'",
             path = "links.tex",
@@ -115,6 +116,7 @@ return {
         {
             code = "unknown-id",
             col = 25,
+            end_col = 39,
             line = 5,
             message = "no card with id 'd:none'",
             path = "links.tex",
@@ -123,6 +125,7 @@ return {
         {
             code = "bad-link-type",
             col = 1,
+            end_col = 21,
             line = 6,
             message = "unknown link type 'compare'; indexed as untyped",
             path = "links.tex",
@@ -131,6 +134,7 @@ return {
         {
             code = "bad-link-type",
             col = 41,
+            end_col = 62,
             line = 6,
             message = "unknown link type 'sideways'; indexed as untyped",
             path = "links.tex",
@@ -139,6 +143,7 @@ return {
         {
             code = "bad-link-type",
             col = 1,
+            end_col = 21,
             line = 7,
             message = "unknown link type 'lens'; indexed as untyped",
             path = "links.tex",
