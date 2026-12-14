@@ -1,0 +1,60 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[siunitx]{circuitikz}
+% datum loads hyperref, so it goes after the other packages.
+\usepackage{datum}
+\datum{hookes-law}
+\title{Hooke's Law}
+\tags{mechanics, materials}
+\begin{document}
+\section*{Hooke's Law}
+
+Builds on \dref[requires]{stress} and \dref[requires]{strain}.
+
+\begin{card}[concept]{d:h00k}
+In the elastic region, stress is proportional to strain:
+\[
+  \sigma = E\,\varepsilon
+\]
+where $E$ is Young's modulus, a property of the material. The stress it
+relates is defined in this card:
+
+\dembed[requires]{d:s7tr}
+\end{card}
+
+\begin{card}[concept]{d:hk2p}
+A typical stress--strain curve for mild steel. The straight part is where
+Hooke's law holds; it ends at the yield point.
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=0.85\linewidth, height=5.5cm,
+      xlabel={Strain $\varepsilon$ (\%)}, ylabel={Stress $\sigma$ (\unit{\mega\pascal})},
+      xmin=0, xmax=20, ymin=0, ymax=450,
+      axis lines=left, grid=major, grid style={black!10},
+    ]
+    \addplot[thick, blue!70!black] coordinates {
+      (0,0) (0.125,250) (0.5,255) (2,260) (5,330) (10,390) (14,410) (17,395) (19,350)
+    };
+    \node[anchor=west, font=\small] at (axis cs:0.6,240) {yield};
+    \node[anchor=south, font=\small] at (axis cs:14,410) {ultimate};
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+\end{card}
+
+\begin{card}{d:hk3y}
+Why does Hooke's law stop applying past the yield point?
+
+\emph{Answer:} beyond yield the material deforms plastically, so strain is
+no longer proportional to stress and is not recovered on unloading.
+\end{card}
+\end{document}

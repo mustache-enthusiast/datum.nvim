@@ -1,0 +1,45 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[siunitx]{circuitikz}
+% datum loads hyperref, so it goes after the other packages.
+\usepackage{datum}
+\datum{material-properties}
+\title{Material Properties}
+\tags{materials}
+\begin{document}
+\section*{Material Properties}
+
+Values used across the notes, for example in \dref{hookes-law} and
+\dref{beam-bending}. Typical room-temperature figures; real grades vary.
+
+\begin{card}[concept]{d:m4tl}
+\begin{center}
+\begin{tabular}{l S[table-format=3.0] S[table-format=3.0] S[table-format=4.0]}
+  \toprule
+  Material & {$E$ (\unit{\giga\pascal})} & {Yield (\unit{\mega\pascal})} & {Density (\unit{\kilo\gram\per\cubic\metre})} \\
+  \midrule
+  Mild steel      & 200 & 250 & 7850 \\
+  Aluminium 6061  &  69 & 275 & 2700 \\
+  Titanium Ti-6Al-4V & 114 & 880 & 4430 \\
+  Oak (along grain)  &  12 &  {--} &  750 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\end{card}
+
+\begin{card}[concept]{d:sp3c}
+A tensile test specimen. The narrow gauge section concentrates the stress,
+so the specimen fails there and not in the grips.
+
+\begin{center}
+  \includegraphics[width=0.8\linewidth]{figures/tensile-specimen.png}
+\end{center}
+\end{card}
+\end{document}
