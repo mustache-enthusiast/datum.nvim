@@ -1,0 +1,64 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[siunitx]{circuitikz}
+% datum loads hyperref, so it goes after the other packages.
+\usepackage{datum}
+\datum{beam-bending}
+\title{Beam Bending}
+\tags{structures, mechanics}
+\begin{document}
+\section*{Beam Bending}
+
+Needs \dref[requires]{hookes-law}; material data from
+\dref{material-properties}.
+
+\begin{card}[concept]{d:bm1d}
+A cantilever of length $L$, fixed at the left, with a point load $F$ at the
+free end. The tip deflects by $\delta$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \fill[black!25] (-0.3,-0.8) rectangle (0,0.8);
+  \draw[thick] (0,-0.8) -- (0,0.8);
+  \draw[thick, fill=black!10] (0,-0.15) rectangle (6,0.15);
+  \draw[dashed, blue!70!black, thick] (0,0) .. controls (3,0) and (4.5,-0.3) .. (6,-0.9);
+  \draw[->, very thick, red!70!black] (6,1.2) -- (6,0.2) node[pos=0, above] {$F$};
+  \draw[<->] (0,-1.3) -- node[below] {$L$} (6,-1.3);
+  \draw[<->] (6.4,0) -- node[right] {$\delta$} (6.4,-0.9);
+\end{tikzpicture}
+\end{center}
+\end{card}
+
+\begin{card}[concept]{d:bm2f}
+Tip deflection of the cantilever, from Euler--Bernoulli beam theory:
+\begin{align*}
+  EI\,\frac{d^2 y}{dx^2} &= -F\,(L - x) \\
+  y(x) &= -\frac{F x^2}{6EI}\,(3L - x) \\
+  \delta = \lvert y(L) \rvert &= \frac{F L^3}{3 E I}
+\end{align*}
+$I$ is the second moment of area; for a rectangle of width $b$ and height
+$h$, $I = b h^3 / 12$.
+\end{card}
+
+\begin{card}{d:bm3q}
+Doubling a cantilever's length changes its tip deflection by what factor?
+
+\emph{Answer:} eight, since $\delta \propto L^3$.
+\end{card}
+
+\subsection*{Embedded from other notes}
+
+Material data, a figure and a chart, each embedded from a note in another
+folder:
+
+\dembed{d:m4tl}
+\dembed{d:sp3c}
+\dembed[requires]{d:hk2p}
+\end{document}

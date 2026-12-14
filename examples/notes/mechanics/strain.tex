@@ -1,0 +1,34 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[siunitx]{circuitikz}
+% datum loads hyperref, so it goes after the other packages.
+\usepackage{datum}
+\datum{strain}
+\title{Strain}
+\tags{mechanics}
+\begin{document}
+\section*{Strain}
+
+\begin{card}[concept]{d:e4ps}
+\textbf{Normal strain} is the change in length relative to the original
+length:
+\[
+  \varepsilon = \frac{\Delta L}{L_0}
+\]
+It is dimensionless; small strains are often quoted in microstrain
+(\num{e-6}).
+\end{card}
+
+\begin{card}{d:e5rq}
+A \qty{2}{\metre} bar stretches by \qty{1}{\milli\metre}. What is the strain?
+
+\emph{Answer:} $\varepsilon = 0.001/2 = \num{5e-4}$, or 500 microstrain.
+\end{card}
+\end{document}

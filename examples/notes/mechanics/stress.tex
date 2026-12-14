@@ -1,0 +1,37 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[siunitx]{circuitikz}
+% datum loads hyperref, so it goes after the other packages.
+\usepackage{datum}
+\datum{stress}
+\title{Stress}
+\tags{mechanics}
+\begin{document}
+\section*{Stress}
+
+\begin{card}[concept]{d:s7tr}
+\textbf{Normal stress} is the internal force per unit area acting
+perpendicular to a cut through a body:
+\[
+  \sigma = \frac{F}{A}
+\]
+With $F$ in newtons and $A$ in square metres, $\sigma$ is in pascals
+(\unit{\newton\per\square\metre}). Engineering values are usually in
+\unit{\mega\pascal}.
+\end{card}
+
+\begin{card}{d:s2ig}
+How many \unit{\newton\per\square\milli\metre} is \qty{1}{\mega\pascal}?
+
+\emph{Answer:} exactly one, since
+$\qty{1}{\mega\pascal} = \qty{e6}{\newton\per\square\metre}
+= \qty{1}{\newton\per\square\milli\metre}$.
+\end{card}
+\end{document}

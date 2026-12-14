@@ -1,0 +1,33 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[siunitx]{circuitikz}
+% datum loads hyperref, so it goes after the other packages.
+\usepackage{datum}
+\datum{start-here}
+\title{Start Here}
+\tags{overview}
+\study
+\begin{document}
+\section*{Start Here}
+
+A small example notes folder for datum. Each note is one idea; folders are
+storage only. Begin with \dref{stress} and \dref{strain}, then
+\dref[requires]{hookes-law}. Applications: \dref{beam-bending} and, in another
+domain, \dref{rc-circuit}. Material data lives in \dref{material-properties}.
+
+The card below is embedded from \emph{Hooke's Law}. It embeds a card of its
+own, which shows here as a link: embeds go one level deep.
+
+\dembed{d:h00k}
+
+And a diagram, embedded from a note in another folder:
+
+\dembed{d:bm1d}
+\end{document}

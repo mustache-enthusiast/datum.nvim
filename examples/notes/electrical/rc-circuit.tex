@@ -1,0 +1,64 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[siunitx]{circuitikz}
+% datum loads hyperref, so it goes after the other packages.
+\usepackage{datum}
+\datum{rc-circuit}
+\title{RC Circuit}
+\tags{electrical}
+\begin{document}
+\section*{RC Circuit}
+
+An electrical system with the same exponential behaviour as many mechanical
+ones; see also \dref{beam-bending} for a structural system.
+
+\begin{card}[concept]{d:rc1d}
+A resistor and capacitor in series, charged from a DC source when the switch
+closes at $t = 0$.
+
+\begin{center}
+\begin{circuitikz}
+  \draw (0,0) to[battery1, l=$V_0$] (0,3)
+        to[nos, l={$t=0$}] (3,3)
+        to[R, l=$R$] (6,3)
+        to[C, l=$C$, v^=$v_C$] (6,0) -- (0,0);
+\end{circuitikz}
+\end{center}
+\end{card}
+
+\begin{card}[concept]{d:rc2v}
+The capacitor voltage rises exponentially with time constant $\tau = RC$:
+\[
+  v_C(t) = V_0 \left(1 - e^{-t/\tau}\right)
+\]
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+      width=0.8\linewidth, height=5cm,
+      xlabel={$t/\tau$}, ylabel={$v_C / V_0$},
+      xmin=0, xmax=5, ymin=0, ymax=1.05,
+      axis lines=left, grid=major, grid style={black!10},
+    ]
+    \addplot[thick, domain=0:5, samples=100, blue!70!black] {1 - exp(-x)};
+    \addplot[dashed, black!50] coordinates {(1,0) (1,0.632)};
+    \node[anchor=west, font=\small] at (axis cs:1,0.6) {\num{63.2}\% at $t = \tau$};
+  \end{axis}
+\end{tikzpicture}
+\end{center}
+\end{card}
+
+\begin{card}{d:rc3q}
+With $R = \qty{10}{\kilo\ohm}$ and $C = \qty{100}{\micro\farad}$, how long
+until the capacitor reaches about 99\% of $V_0$?
+
+\emph{Answer:} about $5\tau = 5RC = \qty{5}{\second}$.
+\end{card}
+\end{document}
