@@ -1,0 +1,25 @@
+%! TeX program = lualatex
+\documentclass{article}
+\usepackage{datum}
+\datum{bernoulli}
+\title{Bernoulli's Equation}
+\tags{fluids, mechanics}
+\study
+\begin{document}
+Needs \dref[requires]{pressure} first. % \dref{ghost} is commented out
+
+\begin{card}{d:bern}
+Recall card, default type. It \dref[requires]{energy-conservation}.
+\dembed{d:pres}
+\end{card}
+
+\begin{card}[recall]{d:brn2}
+Two links on one line: \dref{pressure} and \dref[requires]{energy-conservation}.
+About 50\% of \dref{pressure} survives the escaped percent.
+Trailing comment hides this % \dembed{d:nope}
+\end{card}
+
+% \begin{card}{d:gone}
+% A commented-out card is not indexed.
+% \end{card}
+\end{document}
