@@ -12,6 +12,13 @@ function M.setup(opts)
         end,
     })
     require("datum.index").build()
+    if config.options.lsp then
+        if vim.lsp.config then
+            require("datum.lsp").setup()
+        else
+            vim.notify("Datum: the language server needs Neovim 0.11 or newer", vim.log.levels.WARN)
+        end
+    end
 end
 
 return M

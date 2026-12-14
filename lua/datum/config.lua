@@ -3,6 +3,8 @@ local M = {}
 M.defaults = {
     dir = "~/datum",
     class = "article",
+    -- Start the built-in language server for notes (needs Neovim 0.11+).
+    lsp = true,
 }
 
 M.options = {}
