@@ -13,15 +13,19 @@
 \newcommand{\study}{\datum@studytrue}
 
 % --- Links ------------------------------------------------------------
-\edef\datum@dir{\directlua{tex.sprint(-2, lfs.currentdir())}}
-\newcommand{\dref}[1]{\href{\datum@dir/#1.pdf}{#1}}
+% The optional argument is the link type; it does not change the rendering.
+% datum-tex.lua resolves the slug to the note's PDF through the index.
+\newcommand{\dref}[2][]{\directlua{datum.ref("\luaescapestring{#2}")}}
+% Shown for a \dref to a slug with no note (also a warning in the log).
+\newcommand{\DatumUnknownRef}[1]{\textbf{??}\,\texttt{#1}}
 
 % --- Embed state (set by datum-tex.lua around each embedded card) -----
+% #1: the source note's PDF path, #2: its title.
 \newif\ifdatum@embedded
 \newcommand{\DatumEmbedBegin}[2]{%
   \directlua{datum.depth = datum.depth + 1}%
   \datum@embeddedtrue
-  \def\datum@from{#1}%
+  \def\datum@frompdf{#1}%
   \def\datum@fromtitle{#2}%
 }
 \newcommand{\DatumEmbedEnd}{%
@@ -31,7 +35,7 @@
 
 % Header shown at the top of an embedded card: source link, then a rule.
 \newcommand{\datum@embedheader}{%
-  {\small From \href{\datum@dir/\datum@from.pdf}{\datum@fromtitle}}\par
+  {\small From \href{\datum@frompdf}{\datum@fromtitle}}\par
   \smallskip{\color{black!30}\hrule}\smallskip
 }
 
@@ -59,4 +63,5 @@
   code={\ifdatum@embedded\pgfkeysalso{before upper=\datum@embedheader}\fi},
 }
 
-\newcommand{\dembed}[1]{\directlua{datum.embed("\luaescapestring{#1}")}}
+% The optional argument is the link type; it does not change the rendering.
+\newcommand{\dembed}[2][]{\directlua{datum.embed("\luaescapestring{#2}")}}

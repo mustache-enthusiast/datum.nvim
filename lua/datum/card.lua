@@ -27,7 +27,7 @@ end
 
 M.generate = function ()
     local index = require("datum.index")
-    if not index.cards then
+    if not index.data then
         index.build()
     end
     local id = raw_id()

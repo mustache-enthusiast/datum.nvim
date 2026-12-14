@@ -5,10 +5,10 @@ M.run = function()
         if input == nil or input == "" then
             return
         end
-        local paths = require("datum.paths")
-        local path = paths.note_path(input)
-        if not vim.uv.fs_stat(path) then
-            vim.notify("Datum: file '" .. path .. "' does not exist", vim.log.levels.ERROR)
+        -- Notes may sit in subfolders, so look the slug up in the index.
+        local path = require("datum.index").note_file(input)
+        if not path then
+            vim.notify("Datum: no note with slug '" .. input .. "'", vim.log.levels.ERROR)
             return
         end
         vim.cmd.edit(path)

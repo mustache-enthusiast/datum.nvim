@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{datum}
+\datum{cards}
+\tags{Fluids, ok}
+\begin{document}
+\begin{card}[formula]{d:typ1}
+Unknown card type.
+\end{card}
+
+\begin{card}{x4ra}
+Malformed id.
+\end{card}
+
+\begin{card}{d:out1}
+Outer card.
+\begin{card}{d:inn1}
+Nested card.
+\end{card}
+Still in the outer card. \dref{mismatch}
+\end{card}
+
+\end{card}
+
+\begin{card}{d:open}
+Never closed. \dref{cards}
+\end{document}

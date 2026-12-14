@@ -1,50 +1,27 @@
+-- The plugin's copy of the index, built by the core library.
+
 local M = {}
 
-M.build = function ()
-    M.files = {}
-    M.cards = {}
-    local paths = require("datum.paths")
-    local dir = paths.notes_dir()
-    for name in vim.fs.dir(dir) do
-        local slug = name:match("^(.*)%.tex$")
-        if slug then
-            local path = paths.note_path(slug)
-            local title
-            local lines = vim.fn.readfile(path)
-            local card_id = nil
-            local card_content = {}
-            for i, line in ipairs(lines) do
-                local id = line:match("\\begin{card}.-{(d:%w+)}")
-                local end_card = line:match("\\end{card}")
-                if not title then
-                    title = line:match("\\title{(.*)}")
-                end
-                if end_card and card_id then
-                    M.cards[card_id].lines = card_content
-                    M.cards[card_id].end_line = i
-                    card_id = nil
-                end
-                if card_id then
-                    table.insert(card_content, line)
-                end
-                if id then
-                    M.cards[id] = { slug = slug, line = i }
-                    card_id = id
-                    card_content = {}
-                end
-            end
-            if title == nil or title == "" then
-                title = slug
-            end
-            M.files[slug] = { path = path, title = title }
-        end
-    end
+---@type datum.Index|nil
+M.data = nil
+---@type table<string, datum.Note>
+M.notes = {}
+---@type table<string, datum.Card>
+M.cards = {}
+
+M.build = function()
+    local root = require("datum.paths").notes_dir()
+    M.data = require("datum.core.index").build(root, require("datum.fs"))
+    M.notes = M.data.notes
+    M.cards = M.data.cards
+end
+
+--- Absolute path of a note's file, or nil if there is no such note.
+---@param slug string
+---@return string|nil
+M.note_file = function(slug)
+    local note = M.notes[slug]
+    return note and (M.data.root .. "/" .. note.path)
 end
 
 return M
-
-
-
-            
-
-
